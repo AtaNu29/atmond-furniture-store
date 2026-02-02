@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+.DS_Store
+
+# Frontend
+client/dist/
+client/.env
+client/node_modules/
+
+# Backend
+server/node_modules/
+server/.env
+
+# Local logs
+*.log

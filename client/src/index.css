@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FFFBEB;
+  --color-primary: #0F172A;
+  --color-accent: #D97706;
+  --color-surface: #FFFFFF;
+  --color-muted: #64748B;
+
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  --shadow-gravity: 0 20px 50px -12px rgba(15, 23, 42, 0.1);
+  --shadow-gravity-hover: 0 30px 60px -12px rgba(15, 23, 42, 0.15);
+  --shadow-glass: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-subtle-float: subtle-float 4s ease-in-out infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes subtle-float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: 'Outfit', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-gravity);
+    border-radius: var(--radius-2xl);
+  }
+
+  .btn-primary {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 9999px;
+    font-weight: 500;
+    transition-property: all;
+    transition-duration: 300ms;
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--shadow-gravity-hover);
+    transform: translateY(-0.25rem);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  .btn-secondary {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background-color: white;
+    color: var(--color-primary);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 9999px;
+    font-weight: 500;
+    transition-property: all;
+    transition-duration: 300ms;
+  }
+
+  .btn-secondary:hover {
+    box-shadow: var(--shadow-gravity-hover);
+    transform: translateY(-0.25rem);
+  }
+}
